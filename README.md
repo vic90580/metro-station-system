@@ -1,301 +1,227 @@
-# 🚇 捷運系統車站管理系統
+# 🚇 捷運站管理系統 (Metro Station Management System)
 
-> **IBM Bob Workshop 初始專案**
-> Station Management System
+一個功能完整的捷運站管理系統,包含乘客回饋功能。使用 Spring Boot 3.2.0 + Java 17 開發。
 
-這是一個用於 IBM Bob Workshop 的初始專案，提供基本的車站管理功能。學員將使用 Bob 在此基礎上新增乘客回饋功能。
+## ✨ 功能特色
 
----
+### 管理後台
+- 📊 **統計儀表板**: 即時顯示回饋總數、平均評分、類別分布
+- 📝 **回饋管理**: 新增、查看、刪除乘客回饋
+- 🔍 **進階篩選**: 依站點、類別、評分篩選回饋
+- 📋 **回饋列表**: 完整的回饋記錄展示
 
-## 📋 專案資訊
-
-- **目標**: 使用 Bob 為現有系統新增乘客回饋功能
-- **難度**: ⭐⭐ 初級
-- **時長**: 1.5-2 小時
-
----
-
-## 🎯 現有功能
-
-### 後端 API
-- ✅ 車站 CRUD 操作
-- ✅ H2 記憶體資料庫
-- ✅ RESTful API 設計
-- ✅ 完整的錯誤處理
-
-### 前端 UI
-- ✅ 車站列表顯示
-- ✅ 新增車站表單
-- ✅ 刪除車站功能
-- ✅ Bootstrap 5 美化介面
-- ✅ 即時更新（無需重新整理）
-
----
+### 公開前台
+- 🎨 **美觀介面**: 漸層背景設計,流暢動畫效果
+- 📱 **響應式設計**: 支援手機、平板、桌機
+- 💾 **草稿自動儲存**: 使用 LocalStorage 防止資料遺失
+- ⭐ **評分系統**: 1-5 星評分機制
+- 🔴🟠 **站點分組**: 依紅線/橘線分組顯示
 
 ## 🛠️ 技術棧
 
-- **後端**: Spring Boot 3.2.0 + Java 17
-- **資料庫**: H2 Database (記憶體模式)
-- **前端**: HTML + CSS + JavaScript (Vanilla JS)
-- **UI 框架**: Bootstrap 5
+### 後端
+- **框架**: Spring Boot 3.2.0
+- **語言**: Java 17
+- **資料庫**: H2 (開發環境)
+- **ORM**: Spring Data JPA / Hibernate
 - **建置工具**: Maven
 
----
+### 前端
+- **核心**: 原生 JavaScript (ES6+)
+- **UI 框架**: Bootstrap 5
+- **API 通訊**: Fetch API
+- **儲存**: LocalStorage
 
-## 🚀 快速開始
+## 📦 快速開始
 
 ### 前置需求
-- Java 17 或以上
-- Maven 3.6 或以上
+- Java 17 或更高版本
+- Maven 3.6+ (或使用內建的 Maven Wrapper)
 
-### 啟動步驟
+### 安裝與執行
+
+1. **Clone 專案**
 ```bash
-# 1. 進入專案目錄
+git clone https://github.com/cgt90580/metro-station-system.git
 cd metro-station-system
+```
 
-# 2. 啟動應用程式 (Unix/Linux/macOS)
+2. **執行應用程式**
+```bash
+# 使用 Maven Wrapper (推薦)
 ./mvnw spring-boot:run
 
-# 或 Windows
-mvnw.cmd spring-boot:run
+# 或使用本地 Maven
+mvn spring-boot:run
 ```
 
-應用程式將在 `http://localhost:8080` 啟動。
+3. **開啟瀏覽器**
+- 管理後台: http://localhost:8080
+- 公開回饋頁面: http://localhost:8080/feedback.html
+- H2 資料庫控制台: http://localhost:8080/h2-console
 
----
+### H2 資料庫連線資訊
+- **JDBC URL**: `jdbc:h2:mem:metrostation`
+- **Username**: `sa`
+- **Password**: (空白)
 
-## 🌐 訪問應用程式
-
-### Web UI
-```
-http://localhost:8080
-```
-
-### H2 Console
-```
-http://localhost:8080/h2-console
-```
-
-**連線資訊**:
-- JDBC URL: `jdbc:h2:mem:metro`
-- Username: `sa`
-- Password: (留空)
-
-### API 端點
-
-| 方法 | 端點 | 說明 |
-|------|------|------|
-| GET | `/api/stations` | 取得所有車站 |
-| GET | `/api/stations/{id}` | 取得單一車站 |
-| POST | `/api/stations` | 新增車站 |
-| PUT | `/api/stations/{id}` | 更新車站 |
-| DELETE | `/api/stations/{id}` | 刪除車站 |
-| GET | `/api/stations/line/{line}` | 依路線查詢車站 |
-
----
-
-## 📝 API 使用範例
-
-### 取得所有車站
-```bash
-curl http://localhost:8080/api/stations
-```
-
-### 新增車站
-```bash
-curl -X POST http://localhost:8080/api/stations \
-  -H "Content-Type: application/json" \
-  -d '{
-    "code": "R10",
-    "name": "美麗島",
-    "line": "紅線"
-  }'
-```
-
-### 刪除車站
-```bash
-curl -X DELETE http://localhost:8080/api/stations/1
-```
-
----
-
-## 📂 專案結構
+## 📁 專案結構
 
 ```
 metro-station-system/
 ├── src/
 │   ├── main/
 │   │   ├── java/com/metro/
-│   │   │   ├── StationApplication.java      # 主程式
-│   │   │   ├── model/
-│   │   │   │   └── Station.java             # 車站實體
-│   │   │   ├── repository/
-│   │   │   │   └── StationRepository.java   # 資料存取層
-│   │   │   ├── service/
-│   │   │   │   └── StationService.java      # 業務邏輯層
-│   │   │   └── controller/
-│   │   │       └── StationController.java   # REST API 控制器
+│   │   │   ├── controller/          # REST API 控制器
+│   │   │   │   ├── FeedbackController.java
+│   │   │   │   └── StationController.java
+│   │   │   ├── model/               # 實體類別
+│   │   │   │   ├── Feedback.java
+│   │   │   │   └── Station.java
+│   │   │   ├── repository/          # 資料存取層
+│   │   │   │   ├── FeedbackRepository.java
+│   │   │   │   └── StationRepository.java
+│   │   │   ├── service/             # 服務層
+│   │   │   │   ├── FeedbackService.java
+│   │   │   │   └── StationService.java
+│   │   │   └── StationApplication.java
 │   │   └── resources/
-│   │       ├── application.yml              # 應用配置
-│   │       ├── data.sql                     # 初始資料
-│   │       └── static/                      # 前端資源
-│   │           ├── index.html               # 主頁面
-│   │           ├── css/
-│   │           │   └── style.css            # 自訂樣式
-│   │           └── js/
-│   │               └── app.js               # 前端邏輯
-│   └── test/
-│       └── java/com/metro/
-├── mvnw                                     # Maven Wrapper (Unix/Linux/macOS)
-├── mvnw.cmd                                 # Maven Wrapper (Windows)
-├── pom.xml                                  # Maven 配置
-└── README.md                                # 專案說明
+│   │       ├── static/              # 前端資源
+│   │       │   ├── css/
+│   │       │   │   ├── style.css
+│   │       │   │   └── feedback-public.css
+│   │       │   ├── js/
+│   │       │   │   ├── app.js
+│   │       │   │   └── feedback-public.js
+│   │       │   ├── index.html       # 管理後台
+│   │       │   └── feedback.html    # 公開前台
+│   │       ├── application.yml      # 應用程式設定
+│   │       └── data.sql            # 初始資料
+│   └── test/                        # 測試檔案
+├── pom.xml                          # Maven 設定
+└── README.md
 ```
 
----
+## 🔌 API 端點
 
-## 🎓 Workshop 任務
+### 站點管理
+- `GET /api/stations` - 取得所有站點
+- `GET /api/stations/{id}` - 取得特定站點
+- `POST /api/stations` - 建立新站點
+- `PUT /api/stations/{id}` - 更新站點
+- `DELETE /api/stations/{id}` - 刪除站點
 
-**團隊配置**: 4 人（3 人開發 + 1 人製作 PPT）
-**總時長**: 2 小時
+### 回饋管理
+- `GET /api/feedbacks` - 取得所有回饋
+- `GET /api/feedbacks/{id}` - 取得特定回饋
+- `POST /api/feedbacks` - 建立新回饋
+- `DELETE /api/feedbacks/{id}` - 刪除回饋
+- `GET /api/feedbacks/statistics` - 取得統計資料
+- `GET /api/feedbacks/station/{stationId}` - 依站點查詢
+- `GET /api/feedbacks/category/{category}` - 依類別查詢
+- `GET /api/feedbacks/rating/{rating}` - 依評分查詢
 
-在此專案基礎上，學員將使用 Bob 完成以下任務：
+## 📊 資料庫結構
 
-### 階段一：專案分析與規劃（20 分鐘）
-**分工**: 全員參與
-- 使用 Bob Ask Mode 分析專案結構
-- 理解現有 API 設計
-- 規劃 Feedback 功能整合
-- **PPT 成員**: 開始準備簡報架構與封面
+### Station (站點)
+| 欄位 | 型別 | 說明 |
+|------|------|------|
+| id | Long | 主鍵 |
+| name | String | 站點名稱 |
+| code | String | 站點代碼 |
+| line | String | 路線 (RED/ORANGE) |
+| createdAt | LocalDateTime | 建立時間 |
 
-### 階段二：後端實作（30 分鐘）
-**分工**: 開發者 A + B
-- 建立 Feedback 實體與 Repository
-- 實作 Service 層業務邏輯
-- 實作 Controller REST API
-- 與 Station 建立關聯
-- **PPT 成員**: 製作技術架構與 API 設計投影片
+### Feedback (回饋)
+| 欄位 | 型別 | 說明 |
+|------|------|------|
+| id | Long | 主鍵 |
+| station_id | Long | 站點外鍵 |
+| passengerName | String | 乘客姓名 |
+| category | String | 類別 (建議/抱怨/讚美/其他) |
+| content | String | 回饋內容 |
+| rating | Integer | 評分 (1-5) |
+| createdAt | LocalDateTime | 建立時間 |
 
-### 階段三：前端整合（30 分鐘）
-**分工**: 開發者 C
-- 在現有 UI 中加入回饋功能
-- 實作回饋提交表單
-- 顯示回饋列表與統計
-- **PPT 成員**: 製作功能展示與 UI 設計投影片
+## 🎯 使用範例
 
-### 階段四：測試與 Bob 功能體驗（20 分鐘）
-**分工**: 開發者 A + B
-- 功能測試與 API 測試
-- 建立 Slash Commands (`/deploy-check`)
-- 建立 Custom Mode (Transit Security Expert)
-- **開發者 C**: 協助 PPT 成員整理程式碼截圖
-- **PPT 成員**: 製作測試結果與 Bob 功能展示投影片
-
-### 階段五：審查與整合（15 分鐘）
-**分工**: 全員參與
-- Code Review
-- Security Review（使用自訂模式）
-- 建立 Rules 檔案與 AGENTS.md
-- **PPT 成員**: 完成簡報最終調整
-
-### 階段六：成果展示（5 分鐘）
-**分工**: PPT 成員主講，開發者補充
-- 簡報展示
-- Demo 系統功能
-- 分享開發心得
-
----
-
-## 🔧 開發指南
-
-### 建置專案
+### 提交回饋 (API)
 ```bash
-# Unix/Linux/macOS
-./mvnw clean package
-
-# Windows
-mvnw.cmd clean package
+curl -X POST http://localhost:8080/api/feedbacks \
+  -H "Content-Type: application/json" \
+  -d '{
+    "station": {"id": 1},
+    "passengerName": "王小明",
+    "category": "建議",
+    "content": "希望能增加更多座位",
+    "rating": 4
+  }'
 ```
 
-### 執行測試
+### 查詢統計資料
 ```bash
-# Unix/Linux/macOS
+curl http://localhost:8080/api/feedbacks/statistics
+```
+
+## 🚀 部署建議
+
+### 生產環境設定
+1. 將 H2 資料庫改為 PostgreSQL 或 MySQL
+2. 設定環境變數管理敏感資訊
+3. 啟用 HTTPS
+4. 設定 CORS 政策
+5. 加入身份驗證機制
+
+### Docker 部署
+```dockerfile
+FROM openjdk:17-jdk-slim
+COPY target/*.jar app.jar
+ENTRYPOINT ["java","-jar","/app.jar"]
+```
+
+## 🧪 測試
+
+```bash
+# 執行所有測試
 ./mvnw test
 
-# Windows
-mvnw.cmd test
+# 執行特定測試
+./mvnw test -Dtest=StationServiceTest
 ```
 
-### 清理專案
-```bash
-# Unix/Linux/macOS
-./mvnw clean
+## 📝 開發筆記
 
-# Windows
-mvnw.cmd clean
-```
+### 已知問題
+- H2 資料庫為記憶體模式,重啟後資料會遺失
+- 目前無身份驗證機制,建議生產環境加入
 
----
+### 未來改進
+- [ ] 加入管理員登入功能
+- [ ] 回饋回覆功能
+- [ ] 郵件通知
+- [ ] 圖片上傳
+- [ ] 匯出報表 (Excel/PDF)
+- [ ] 多語言支援
+- [ ] 行動 APP
 
-## 📊 初始資料
+## 🤝 貢獻
 
-系統預設包含捷運系統紅線與橘線完整車站資料：
-
-### 🔴 紅線 (Red Line)
-RK1 岡山車站 → R24 岡山醫院 → R23 橋頭火車站 → R22A 橋頭糖廠 → R22 青埔 → R21 都會公園 → R20 後勁 → R19 楠梓科技園區 → R18 油廠國小 → R17 世運 → R16 左營（高鐵） → R15 生態園區 → R14 巨蛋 → R13 凹子底 → R12 後驛 → R11 中央車站 → R9 中央公園 → R8 三多商圈 → R7 獅甲 → R6 凱旋 → R5 前鎮高中 → R4A 草衙 → R4 國際機場 → R3 小港
-
-### 🟠 橘線 (Orange Line)
-OT1 大寮 → O14 鳳山國中 → O13 大東 → O12 鳳山 → O11 鳳山西站 (市議會) → O10 衛武營 → O9 苓雅運動園區 → O8 五塊厝 → O7 文化中心 → O6 信義國小 → O4 前金 → O2 鹽埕埔 → O1 哈瑪星
-
-**注意**: H2 使用記憶體模式，重啟應用程式後資料會重置。
-
----
-
-## 🆘 常見問題
-
-### Q1: 如何查看 H2 資料庫內容？
-**A**: 訪問 `http://localhost:8080/h2-console`，使用以下連線資訊：
-- JDBC URL: `jdbc:h2:mem:metro`
-- Username: `sa`
-- Password: (留空)
-
-### Q2: 如何重置資料？
-**A**: 重啟應用程式，H2 會自動重新建立資料庫並載入初始資料。
-
-### Q3: 為什麼使用 H2 而不是 PostgreSQL/MySQL？
-**A**: H2 是記憶體資料庫，適合開發和測試：
-- 不需安裝資料庫軟體
-- 快速啟動
-- 自動重置
-- 專注學習 Bob，不被環境困擾
-
-### Q4: 前端無法連接後端？
-**A**: 確認：
-1. 後端已成功啟動
-2. 訪問 `http://localhost:8080/api/stations` 測試 API
-3. 檢查瀏覽器 Console 是否有錯誤
-
----
-
-## 📚 相關資源
-
-- [Spring Boot 官方文件](https://spring.io/projects/spring-boot)
-- [H2 Database 文件](https://www.h2database.com/)
-- [Bootstrap 5 文件](https://getbootstrap.com/docs/5.3/)
-- [IBM Bob 文件](https://bob.ibm.com/docs)
-
----
+歡迎提交 Issue 或 Pull Request!
 
 ## 📄 授權
 
-本專案為 IBM Bob Workshop 教學用途。
+MIT License
+
+## 👨‍💻 作者
+
+**Bob** - Software Engineer
+
+## 🙏 致謝
+
+感謝所有貢獻者和使用者的支持!
 
 ---
 
-## 👥 聯絡資訊
+**專案連結**: https://github.com/cgt90580/metro-station-system
 
-如有問題，請聯絡 Workshop 講師。
-
----
-
-**準備好開始了嗎？讓我們用 Bob 為捷運系統打造回饋系統！** 🚇🚀
+如有任何問題,歡迎開 Issue 討論! 🎉
