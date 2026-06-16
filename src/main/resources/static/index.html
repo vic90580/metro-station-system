@@ -1,0 +1,226 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>車站管理系統</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+    <div class="container mt-5">
+        <!-- 標題 -->
+        <div class="text-center mb-4">
+            <h1 class="display-4">🚇 車站管理系統</h1>
+            <p class="lead text-muted">Metro Transit Corporation - Station Management</p>
+        </div>
+
+        <!-- 新增車站表單 -->
+        <div class="card mb-4 shadow-sm">
+            <div class="card-header bg-primary text-white">
+                <h5 class="mb-0">
+                    <i class="bi bi-plus-circle"></i> 新增車站
+                </h5>
+            </div>
+            <div class="card-body">
+                <form id="stationForm">
+                    <div class="row g-3">
+                        <div class="col-md-3">
+                            <label for="code" class="form-label">車站代碼</label>
+                            <input type="text" class="form-control" id="code" placeholder="例如: R3, O5" required>
+                            <div class="form-text">紅線 R / 橘線 O</div>
+                        </div>
+                        <div class="col-md-4">
+                            <label for="name" class="form-label">車站名稱</label>
+                            <input type="text" class="form-control" id="name" placeholder="例如: 中央車站" required>
+                        </div>
+                        <div class="col-md-3">
+                            <label for="line" class="form-label">路線</label>
+                            <select class="form-select" id="line" required>
+                                <option value="">選擇路線</option>
+                                <option value="紅線">紅線</option>
+                                <option value="橘線">橘線</option>
+                            </select>
+                        </div>
+                        <div class="col-md-2 d-flex align-items-end">
+                            <button type="submit" class="btn btn-primary w-100">
+                                <i class="bi bi-plus-lg"></i> 新增
+                            </button>
+                        </div>
+                    </div>
+                </form>
+            </div>
+        </div>
+
+        <!-- 乘客回饋表單 -->
+        <div class="card mb-4 shadow-sm">
+            <div class="card-header bg-info text-white">
+                <h5 class="mb-0">
+                    <i class="bi bi-chat-left-text"></i> 提交乘客回饋
+                </h5>
+            </div>
+            <div class="card-body">
+                <form id="feedbackForm">
+                    <div class="row g-3">
+                        <div class="col-md-4">
+                            <label for="feedbackStation" class="form-label">選擇車站 *</label>
+                            <select class="form-select" id="feedbackStation" required>
+                                <option value="">請選擇車站</option>
+                            </select>
+                        </div>
+                        <div class="col-md-4">
+                            <label for="passengerName" class="form-label">乘客姓名 *</label>
+                            <input type="text" class="form-control" id="passengerName" placeholder="請輸入姓名" required>
+                        </div>
+                        <div class="col-md-4">
+                            <label for="category" class="form-label">回饋分類 *</label>
+                            <select class="form-select" id="category" required>
+                                <option value="">選擇分類</option>
+                                <option value="設施問題">設施問題</option>
+                                <option value="服務品質">服務品質</option>
+                                <option value="清潔衛生">清潔衛生</option>
+                                <option value="安全問題">安全問題</option>
+                                <option value="其他建議">其他建議</option>
+                            </select>
+                        </div>
+                        <div class="col-md-8">
+                            <label for="content" class="form-label">回饋內容 *</label>
+                            <textarea class="form-control" id="content" rows="3" placeholder="請詳細描述您的意見或建議..." required></textarea>
+                        </div>
+                        <div class="col-md-4">
+                            <label for="rating" class="form-label">滿意度評分 *</label>
+                            <div class="rating-container">
+                                <div class="btn-group w-100" role="group" id="ratingGroup">
+                                    <input type="radio" class="btn-check" name="rating" id="rating1" value="1" required>
+                                    <label class="btn btn-outline-warning" for="rating1">1 ⭐</label>
+                                    
+                                    <input type="radio" class="btn-check" name="rating" id="rating2" value="2">
+                                    <label class="btn btn-outline-warning" for="rating2">2 ⭐</label>
+                                    
+                                    <input type="radio" class="btn-check" name="rating" id="rating3" value="3">
+                                    <label class="btn btn-outline-warning" for="rating3">3 ⭐</label>
+                                    
+                                    <input type="radio" class="btn-check" name="rating" id="rating4" value="4">
+                                    <label class="btn btn-outline-warning" for="rating4">4 ⭐</label>
+                                    
+                                    <input type="radio" class="btn-check" name="rating" id="rating5" value="5">
+                                    <label class="btn btn-outline-warning" for="rating5">5 ⭐</label>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="col-12">
+                            <button type="submit" class="btn btn-info text-white">
+                                <i class="bi bi-send"></i> 提交回饋
+                            </button>
+                            <button type="reset" class="btn btn-secondary ms-2">
+                                <i class="bi bi-x-circle"></i> 清除
+                            </button>
+                        </div>
+                    </div>
+                </form>
+            </div>
+        </div>
+
+        <!-- 回饋統計 -->
+        <div class="card mb-4 shadow-sm">
+            <div class="card-header bg-warning text-dark">
+                <h5 class="mb-0">
+                    <i class="bi bi-bar-chart"></i> 回饋統計
+                </h5>
+            </div>
+            <div class="card-body">
+                <div class="row text-center" id="feedbackStats">
+                    <div class="col-md-3">
+                        <div class="stat-box">
+                            <h3 class="text-primary mb-0" id="totalFeedbacks">0</h3>
+                            <p class="text-muted mb-0">總回饋數</p>
+                        </div>
+                    </div>
+                    <div class="col-md-3">
+                        <div class="stat-box">
+                            <h3 class="text-danger mb-0" id="facilityIssues">0</h3>
+                            <p class="text-muted mb-0">設施問題</p>
+                        </div>
+                    </div>
+                    <div class="col-md-3">
+                        <div class="stat-box">
+                            <h3 class="text-success mb-0" id="serviceQuality">0</h3>
+                            <p class="text-muted mb-0">服務品質</p>
+                        </div>
+                    </div>
+                    <div class="col-md-3">
+                        <div class="stat-box">
+                            <h3 class="text-info mb-0" id="cleanlinessIssues">0</h3>
+                            <p class="text-muted mb-0">清潔衛生</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- 回饋列表 -->
+        <div class="card mb-4 shadow-sm">
+            <div class="card-header bg-secondary text-white">
+                <h5 class="mb-0">
+                    <i class="bi bi-chat-dots"></i> 最新回饋
+                </h5>
+            </div>
+            <div class="card-body">
+                <div id="feedbackList">
+                    <div class="text-center text-muted py-3">
+                        <div class="spinner-border spinner-border-sm me-2" role="status">
+                            <span class="visually-hidden">載入中...</span>
+                        </div>
+                        載入回饋資料中...
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- 車站列表 -->
+        <div class="card shadow-sm">
+            <div class="card-header bg-success text-white">
+                <h5 class="mb-0">
+                    <i class="bi bi-list-ul"></i> 車站列表
+                </h5>
+            </div>
+            <div class="card-body">
+                <div class="table-responsive">
+                    <table class="table table-hover table-striped align-middle">
+                        <thead class="table-dark">
+                            <tr>
+                                <th style="width: 10%">代碼</th>
+                                <th style="width: 30%">名稱</th>
+                                <th style="width: 15%">路線</th>
+                                <th style="width: 30%">建立時間</th>
+                                <th style="width: 15%" class="text-center">操作</th>
+                            </tr>
+                        </thead>
+                        <tbody id="stationList">
+                            <tr>
+                                <td colspan="5" class="text-center text-muted">
+                                    <div class="spinner-border spinner-border-sm me-2" role="status">
+                                        <span class="visually-hidden">載入中...</span>
+                                    </div>
+                                    載入車站資料中...
+                                </td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+
+        <!-- 頁尾 -->
+        <footer class="text-center mt-5 mb-3 text-muted">
+            <p>© 2024 捷運系統公司 | IBM Bob Workshop 初始專案</p>
+        </footer>
+    </div>
+
+    <!-- Bootstrap Icons -->
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.0/font/bootstrap-icons.css">
+    
+    <!-- JavaScript -->
+    <script src="js/app.js?v=3"></script>
+</body>
+</html>
