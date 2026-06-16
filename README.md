@@ -42,7 +42,7 @@
 
 1. **Clone 專案**
 ```bash
-git clone https://github.com/cgt90580/metro-station-system.git
+git clone https://github.com/vic90580/metro-station-system.git
 cd metro-station-system
 ```
 
@@ -222,6 +222,6 @@ MIT License
 
 ---
 
-**專案連結**: https://github.com/cgt90580/metro-station-system
+**專案連結**: https://github.com/vic90580/metro-station-system
 
 如有任何問題,歡迎開 Issue 討論! 🎉
